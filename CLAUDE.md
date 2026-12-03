@@ -25,39 +25,7 @@ The main template is located in `{{cookiecutter.app_name}}/` directory, containi
 
 ## Development Commands
 
-### Template Development (this repository)
-```bash
-# Run template tests
-python -m pytest
-
-# Test template generation
-cookiecutter .
-
-# Install template from GitHub
-uvx cookiecutter gh:rkeelan/python-cli-app
-```
-
-### Generated Project Commands (after using template)
-```bash
-# Setup virtual environment
-uv venv && source .venv/bin/activate  # Linux/Mac
-uv venv && .venv\Scripts\activate.ps1  # Windows PowerShell
-
-# Install dependencies
-uv sync
-
-# Install with development dependencies
-uv sync --all-extras
-
-# Run the generated CLI application
-<app_name> --version
-
-# Development workflow
-pre-commit install              # Install pre-commit hooks
-ruff format . && ruff check --fix .  # Format and lint code
-python -m pytest              # Run tests
-python -m pytest --cov=<package_folder>  # Run tests with coverage
-```
+See `README.md` for how to generate a project and run the template tests, and `{{cookiecutter.app_name}}/README.md` for the commands in a generated project.
 
 ## Configuration Details
 

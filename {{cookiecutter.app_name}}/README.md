@@ -7,57 +7,16 @@
 
 {{ cookiecutter.description }}
 
-## Setup
+## Development
 
-Checkout the code:
 ```powershell
 git clone https://github.com/{{ cookiecutter.github_username }}/{{ cookiecutter.app_name }}.git
 cd {{ cookiecutter.app_name }}
-```
-
-Create a new virtual environment:
-```powershell
-uv venv && .venv\Scripts\activate.ps1
-```
-
-Install dependencies:
-```powershell
-uv sync
-```
-
-Run the app:
-```powershell
+uv sync --all-extras                 # Install dependencies
+.venv\Scripts\activate.ps1           # Linux and macOS: source .venv/bin/activate
+pre-commit install                   # Install Git hooks
 {{ cookiecutter.app_name }} --version
-```
-
-## Development
-
-Install test and dev dependcies:
-```powershell
-uv sync --all-extras
-```
-
-Install pre-commit hooks:
-```powershell
-pre-commit install
-```
-
-Format code and fix linting issues:
-```powershell
-ruff format . && ruff check --fix .
-```
-
-Type check:
-```powershell
-pyright
-```
-
-Run the tests:
-```powershell
-python -m pytest
-```
-
-Run tests with coverage:
-```powershell
+ruff format . && ruff check --fix .  # Format and lint
+pyright                              # Type check
 python -m pytest --cov={{ cookiecutter.package_folder }}
 ```
