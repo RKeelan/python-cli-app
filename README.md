@@ -5,43 +5,45 @@
 
 Cookiecutter template for creating new [Click](https://click.palletsprojects.com/) command-line tools.
 
-Use this template on your own machine with cookiecutter, or create a brand new repository based on this template entirely through the GitHub web interface using [click-app-template-repository](https://github.com/simonw/click-app-template-repository).
+## What you get
 
+- Click, pytest with coverage, Ruff, Pyright and pre-commit
+- GitHub Actions workflows for tests, Claude Code and (optionally) PyPI publishing
+- Dependabot
 
 ## Usage
 
-Run `uvx cookiecutter gh:rkeelan/python-cli-app` and then answer the prompts. Here's an example run:
 ```
-$ cookiecutter gh:RKeelan/python-cli-app
+$ uvx cookiecutter gh:RKeelan/python-cli-app
   [1/8] title (): Demo App
-  [2/8] description (): Demonstration of https://github.com/rkeelan/python-cli-app
-  [3/8] app_name (DemoApp): 
-  [4/8] package_name (demo-app): 
-  [5/8] package_folder (demo_app): 
+  [2/8] description (): Demonstration of https://github.com/RKeelan/python-cli-app
+  [3/8] app_name (DemoApp):
+  [4/8] package_name (demo-app):
+  [5/8] package_folder (demo_app):
   [6/8] Select publish_to_pypi
     1 - y
     2 - n
-  [7/8] github_username (RKeelan): 
+    Choose from [1/2] (1):
+  [7/8] github_username (RKeelan):
   [8/8] author_name (R. Keelan):
 ```
-The values in parentheses are defaults, which you can select by hitting enter. This will create a directory called `DemoApp` (the application name is the title converted to upper camel case).
 
-The default `README.md` explains how to begin developping the application
+This creates a `DemoApp` directory. The app name defaults to the title without its spaces.
 
-## Create a Git repository and push it to GitHub
+To push the project to a new GitHub repository:
 
-You can initialize a Git repository for your tool like this:
-```powershell
-$app = "DemoApp"
-cd $app
-$owner = "RKeelan"
-$description = (Get-Content -Path "pyproject.toml" | Where-Object { $_ -match "description\s*=\s*(.*)" } | ForEach-Object { $matches[1] }).Trim('"''')
-
-git init
+```bash
+cd DemoApp
+git init -b main
 git add .
 git commit -m "Initial structure from template"
-git branch -m master main
-
-gh repo create "$owner/$app" --source . --description $description --public --push
+gh repo create DemoApp --source . --description "<description>" --public --push
 ```
-The template will have created a GitHub Action which runs your tool's test suite against every commit.
+
+## Development
+
+```bash
+uv sync --all-extras
+uv run cookiecutter . -o <directory>  # Generate a project from this checkout
+uv run python -m pytest               # Run the template's tests
+```
