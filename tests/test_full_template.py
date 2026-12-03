@@ -1,11 +1,18 @@
 #!/usr/bin/env python3
 
 import os
+import sys
 import tempfile
 import subprocess
 from pathlib import Path
 import pytest
 from cookiecutter.main import cookiecutter
+
+
+def create_venv(venv_dir):
+    """Create a virtual environment and return the directory that holds its executables"""
+    subprocess.run([sys.executable, "-m", "venv", str(venv_dir)], check=True, capture_output=True)
+    return venv_dir / ("Scripts" if os.name == "nt" else "bin")
 
 
 def test_template_generation():
@@ -52,9 +59,13 @@ def test_generated_project_installs():
             extra_context={'title': 'Test App'}
         )
         
+        # Create a virtual environment for the project
+        bin_dir = create_venv(Path(temp_dir) / 'venv')
+        python = str(bin_dir / 'python')
+
         # Try to install the generated project
         result = subprocess.run(
-            ['python', '-m', 'pip', 'install', '-e', '.'],
+            [python, '-m', 'pip', 'install', '-e', '.'],
             cwd=result_dir,
             capture_output=True,
             text=True
@@ -74,9 +85,13 @@ def test_generated_project_tests_pass():
             extra_context={'title': 'Test App'}
         )
         
+        # Create a virtual environment for the project
+        bin_dir = create_venv(Path(temp_dir) / 'venv')
+        python = str(bin_dir / 'python')
+
         # Install test dependencies
         subprocess.run(
-            ['pip', 'install', '-e', '.[test]'],
+            [python, '-m', 'pip', 'install', '-e', '.[test]'],
             cwd=result_dir,
             check=True,
             capture_output=True
@@ -84,7 +99,7 @@ def test_generated_project_tests_pass():
         
         # Run the tests
         result = subprocess.run(
-            ['python', '-m', 'pytest'],
+            [python, '-m', 'pytest'],
             cwd=result_dir,
             capture_output=True,
             text=True
@@ -104,9 +119,13 @@ def test_cli_works():
             extra_context={'title': 'Test App'}
         )
         
+        # Create a virtual environment for the project
+        bin_dir = create_venv(Path(temp_dir) / 'venv')
+        python = str(bin_dir / 'python')
+
         # Install the project
         subprocess.run(
-            ['python', '-m', 'pip', 'install', '-e', '.'],
+            [python, '-m', 'pip', 'install', '-e', '.'],
             cwd=result_dir,
             check=True,
             capture_output=True
@@ -114,7 +133,7 @@ def test_cli_works():
         
         # Test CLI version command
         result = subprocess.run(
-            ['TestApp', '--version'],
+            [str(bin_dir / 'TestApp'), '--version'],
             capture_output=True,
             text=True
         )
